@@ -747,9 +747,6 @@ iniciarIntro();
 
 
 
-
-
-
 <div class="sim" id="sim" hidden><div class="wrap">
   <label for="simSel">Vista previa · fecha</label>
   <select id="simSel">
@@ -792,7 +789,7 @@ iniciarIntro();
     </a>
     <div class="hdr-r">
       <a class="hdr-wa" id="waTop" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span class="canal">WhatsApp</span></a>
-      <button type="button" class="icon-btn" id="bagBtn" aria-label="Ver tu consulta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/></svg><span class="count num" id="bagCount" data-n="0">0</span></button>
+      <button type="button" class="icon-btn" id="bagBtn" aria-label="Ver tu pedido"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/></svg><span class="count num" id="bagCount" data-n="0">0</span></button>
     </div>
   </div>
 </header>
@@ -818,7 +815,7 @@ iniciarIntro();
         <p class="lead" id="heroLead">Diseños simples, materiales que duran y protección UV400. Desde Córdoba a todo el país.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-dark" data-scroll="coleccion">Ver la colección</button>
-          <a class="link-u" id="heroWa" href="#" rel="noopener">Consultar por <span class="canal">WhatsApp</span></a>
+          <a class="link-u" id="heroWa" href="#" rel="noopener">Hacer pedido por <span class="canal">WhatsApp</span></a>
         </div>
         <div class="hero-meta" id="heroMeta"></div>
       </div>
@@ -864,9 +861,9 @@ iniciarIntro();
   <section class="sec wrap" id="como" aria-labelledby="howTitle" style="padding-top:0">
     <div class="sec-head"><div><span class="eyebrow">Comprar es simple</span><h2 id="howTitle">Cómo comprar</h2></div></div>
     <div class="steps">
-      <div class="step"><span class="n">01</span><b>Elegí tus anteojos</b><p>Sumá a tu consulta uno o varios modelos. Podés combinar sol, receta y accesorios.</p></div>
-      <div class="step"><span class="n">02</span><b>Envianos la consulta</b><p id="howSend">Se abre WhatsApp con el mensaje listo: modelos, códigos y precios. Solo tocás enviar.</p></div>
-      <div class="step"><span class="n">03</span><b>Coordinamos pago y entrega</b><p id="howPay">Transferencia, efectivo o Mercado Pago. Envío o retiro, como te quede mejor.</p></div>
+      <div class="step"><span class="n">01</span><b>Elegí tus anteojos</b><p>Sumá a tu pedido uno o varios modelos. Podés combinar sol, receta y accesorios.</p></div>
+      <div class="step"><span class="n">02</span><b>Envianos el pedido</b><p id="howSend">Se abre WhatsApp con el pedido listo: modelos, códigos y precios. Solo tocás enviar.</p></div>
+      <div class="step"><span class="n">03</span><b>Coordinamos pago y entrega</b><p id="howPay">El pago es por transferencia bancaria. Envío o retiro, como te quede mejor.</p></div>
     </div>
     <p class="note"><b>Armazones para receta.</b> El precio corresponde al armazón. Los cristales con tu graduación se cotizan aparte: envianos una foto de tu receta y te pasamos el presupuesto.</p>
   </section>
@@ -905,15 +902,15 @@ iniciarIntro();
 </footer>
 
 <div class="float" id="float" data-n="0">
-  <button type="button" id="floatBtn" aria-label="Ver tu consulta">
+  <button type="button" id="floatBtn" aria-label="Ver tu pedido">
     <span class="t"><b id="floatN">0 productos</b><small id="floatTot"></small></span>
-    <span class="go">Ver consulta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="go">Ver pedido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </button>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
 <dialog id="bag" aria-labelledby="bagTitle">
-  <div class="sheet-head"><h2 id="bagTitle">Tu consulta</h2><button type="button" class="icon-btn x" data-close="bag" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheet-head"><h2 id="bagTitle">Tu pedido</h2><button type="button" class="icon-btn x" data-close="bag" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="bag-scroll">
     <ul class="bag-list" id="bagList"></ul>
     <div class="bag-ship" id="bagShip" hidden></div>
@@ -989,7 +986,7 @@ const DEMO = {
     ['LU-R001','Armazón Rectangular Office','Receta','Unisex','Rectangular','Negro','Acetato','Lente demo (para graduar)',true,32000,.20,10,true,false,'Armazón para receta. Clásico rectangular, apto para cristales con filtro de luz azul.'],
     ['LU-R002','Armazón Redondo Vintage','Receta','Unisex','Redondo','Dorado','Metal','Lente demo (para graduar)',true,30000,.20,0,false,false,'Armazón metálico redondo con plaquetas ajustables.'],
     ['LU-R003','Armazón Cuadrado Cristal','Receta','Unisex','Cuadrado','Transparente','Acetato','Lente demo (para graduar)',true,33000,.25,6,false,true,'Acetato transparente, tendencia total. Armazón para receta.'],
-    ['LU-L001','Lectura Plegable','Lectura','Unisex','Rectangular','Negro','Policarbonato','Aumento +1.5 / +2 / +2.5',true,16000,.15,15,false,false,'Anteojo de lectura que se pliega en cuatro. Viene en estuche de bolsillo. Elegí el aumento en la consulta.'],
+    ['LU-L001','Lectura Plegable','Lectura','Unisex','Rectangular','Negro','Policarbonato','Aumento +1.5 / +2 / +2.5',true,16000,.15,15,false,false,'Anteojo de lectura que se pliega en cuatro. Viene en estuche de bolsillo. Elegí el aumento en el pedido.'],
     ['LU-A001','Estuche rígido premium','Accesorio','','Estuche','Negro','Símil cuero','',false,7000,0,10,false,false,'Estuche rígido con cierre imantado. Protege de golpes en la mochila.'],
     ['LU-A002','Cordón sujeta anteojos','Accesorio','','Cordón','Negro / natural','Algodón','',false,4500,0,18,false,false,'Cordón ajustable para no perderlos nunca.'],
     ['LU-A003','Kit de limpieza','Accesorio','','Kit','','','',false,6000,.10,15,false,false,'Spray de 30 ml + paño de microfibra.'],
@@ -1029,7 +1026,7 @@ function buildDemo(today, campIn, conSorteo) {
       precioPromo: porCamp ? r100(lista * (1 - camp.descuento)) : pr ? r100(precioFinal * (1 - pr.extra)) : precioFinal,
       promo: porCamp ? (camp.titulo || `Toda la tienda ${Math.round(camp.descuento * 100)}% off`) : pr ? pr.nombre : '',
       stock: stock <= 0 ? 'agotado' : stock <= DEMO.config.ultimas ? 'ultimas' : 'disponible', destacado, nuevo, imagenes: [], descripcion,
-      frase: (DEMO_EXTRA[id] || [''])[0], medidas: DEMO_EXTRA[id] ? { lente: DEMO_EXTRA[id][1][0], puente: DEMO_EXTRA[id][1][1], patilla: DEMO_EXTRA[id][1][2] } : null };
+      frase: (DEMO_EXTRA[id] || [''])[0], medidas: DEMO_EXTRA[id] ? { lente: DEMO_EXTRA[id][1][0], puente: DEMO_EXTRA[id][1][1], patilla: DEMO_EXTRA[id][1][2], largo: DEMO_EXTRA[id][1][0] * 2 + DEMO_EXTRA[id][1][1] + 12, alto: Math.round(DEMO_EXTRA[id][1][0] * .86) } : null };
   });
   const sp = productos.find(p => p.id === 'LU-S003');
   const sorteo = conSorteo ? { activo: true, id: 'LU-S003', titulo: '¡Sorteamos estos anteojos!', texto: 'Seguinos en Instagram, dale like al posteo del sorteo y etiquetá a 2 amigos. Cuantas más etiquetas, más chances.', fecha: new Date(day.getTime() + 6 * 864e5).toISOString(), link: '', producto: sp } : null;
@@ -1204,19 +1201,27 @@ function totales(items) {
 }
 function waLink(items) {
   const c = state.data.config, t = totales(items);
-  const lineas = items.map((p, i) => `• ${p.nombre} (${p.id}) – ${t.gratis2x1.has(i) ? 'GRATIS por 2x1' : money(precioDe(p))}${p.categoria === 'Lectura' ? ' · aumento: ___' : ''}`);
-  let saludo = c.mensaje || '¡Hola! Quiero consultar por:';
+  const lineas = items.map((p, i) => `• ${modeloTxt(p)} – ${t.gratis2x1.has(i) ? 'GRATIS por 2x1' : money(precioDe(p))}${p.categoria === 'Lectura' ? ' · aumento: ___' : ''}`);
+  // texto fijo de pedido (el de Config solo se usa si habla de "pedido")
+  let saludo = /pedido/i.test(c.mensaje || '') ? c.mensaje : `¡Hola ${c.marca || 'Lentes La Docta'}! Quiero hacer este pedido:`;
   const yo = state.nombre.trim() ? `Soy ${state.nombre.trim()}${state.lugar ? ', de ' + state.lugar : ''}.` : '';
   if (yo) saludo = /^¡[^!]*!/.test(saludo) ? saludo.replace(/^(¡[^!]*!)\s*/, `$1 ${yo} `) : `${yo} ${saludo}`;
   let txt = saludo + '\n' + lineas.join('\n');
   if (t.dto) txt += `\n2x1: −${money(t.dto)}`;
   if (t.sel) txt += `\nEnvío: ${t.lugar.lugar} · ${t.sel.opcion} – ${t.gratisEnv || !t.sel.precio ? 'gratis' : money(t.envio)}`;
   if (items.length > 1 || t.sel) txt += `\nTotal estimado: ${money(t.total)}`;
-  txt += items.length > 1 ? '\n¿Están disponibles?' : '\n¿Está disponible?';
+  txt += '\nPago: transferencia bancaria.';
+  txt += items.length > 1 ? '\n¿Me confirman si están disponibles?' : '\n¿Me confirman si está disponible?';
   waLink.ultimo = txt;
   return esIG() ? igDM() : `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(txt)}`;
 }
 const pedidoTexto = items => { waLink(items); return waLink.ultimo; };
+/* "Modelo X · Código Y" (si el nombre y el código son iguales, va una sola vez) */
+function modeloTxt(p) {
+  const n = String(p.nombre || '').trim(), c = String(p.id || '').trim();
+  const igual = n.toLowerCase().replace(/[\s-]/g, '') === c.toLowerCase().replace(/[\s-]/g, '');
+  return !c || igual ? `Modelo ${n || c}` : `Modelo ${n} · Código ${c}`;
+}
 /* Canal de consultas: WhatsApp si hay número en Config; si no, mensaje directo de Instagram */
 const esIG = () => !(state.data && state.data.config && String(state.data.config.whatsapp || '').replace(/\D/g, '').length >= 8);
 const canal = () => esIG() ? 'Instagram' : 'WhatsApp';
@@ -1224,7 +1229,7 @@ const igDM = () => { const u = String((state.data.config || {}).instagram || '')
 function waGeneral() {
   const c = state.data.config;
   if (esIG()) return igDM();
-  return `https://wa.me/${c.whatsapp}?text=${encodeURIComponent('¡Hola ' + (c.marca || '') + '! Quería hacer una consulta.')}`;
+  return `https://wa.me/${c.whatsapp}?text=${encodeURIComponent('¡Hola ' + (c.marca || '') + '! Quería hacer un pedido.')}`;
 }
 function logConsulta(items) {
   const p = { ids: items.map(i => i.id).join(', '), nombres: items.map(i => i.nombre).join(', '), total: totales(items).total, origen: 'web', nombre: state.nombre.trim(), lugar: state.lugar };
@@ -1233,7 +1238,46 @@ function logConsulta(items) {
     else if (API_URL) fetch(API_URL.split('?')[0] + '?action=consulta&' + new URLSearchParams(p), { mode: 'no-cors' }).catch(() => {});
   } catch (e) {}
 }
-const artHTML = (p, i = 0) => p.imagenes && p.imagenes[i] ? `<img src="${esc(p.imagenes[i])}" alt="${esc(p.nombre)}" loading="lazy">` : glassesSVG(p);
+/* Galería: las fotos del producto y, al final, la foto de medidas (si tiene largo o alto) */
+const conMedidas = p => p.categoria !== 'Accesorio' && p.medidas && (p.medidas.largo || p.medidas.alto);
+const fotosDe = p => { const f = (p.imagenes || []).slice(); if (!f.length) f.push(''); if (conMedidas(p)) f.push('#medidas'); return f; };
+const artHTML = (p, i = 0) => { const f = fotosDe(p)[i]; return f === '#medidas' ? medidasSVG(p) : f ? `<img src="${esc(f)}" alt="${esc(p.nombre)}" loading="lazy">` : glassesSVG(p); };
+/* Anteojo genérico (sol o receta) con flechas de largo y alto */
+function medidasSVG(p) {
+  const md = p.medidas || {}, sol = p.categoria === 'Sol', id = 'm' + (++uid);
+  const v = n => n ? `${n} mm` : '';
+  const flecha = '#C8590C', tinta = '#121315';
+  const marco = sol
+    ? `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23272B"/><stop offset="1" stop-color="#5B6167"/></linearGradient></defs>
+       <path d="M64 252H268L260 350Q256 395 214 395H116Q78 395 72 352Z" fill="url(#${id})" stroke="${tinta}" stroke-width="14" stroke-linejoin="round"/>
+       <path d="M496 252H292L300 350Q304 395 346 395H444Q482 395 488 352Z" fill="url(#${id})" stroke="${tinta}" stroke-width="14" stroke-linejoin="round"/>
+       <path d="M262 262Q280 248 298 262" fill="none" stroke="${tinta}" stroke-width="14" stroke-linecap="round"/>
+       <path d="M96 276L140 270M324 276L368 270" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>`
+    : `<rect x="72" y="262" width="190" height="130" rx="48" fill="#F7FAFB" fill-opacity=".7" stroke="${tinta}" stroke-width="9"/>
+       <rect x="298" y="262" width="190" height="130" rx="48" fill="#F7FAFB" fill-opacity=".7" stroke="${tinta}" stroke-width="9"/>
+       <path d="M262 292Q280 276 298 292" fill="none" stroke="${tinta}" stroke-width="9" stroke-linecap="round"/>
+       <path d="M72 286L60 282M488 286L500 282" stroke="${tinta}" stroke-width="9" stroke-linecap="round"/>
+       <path d="M100 292Q112 280 128 278M326 292Q338 280 354 278" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+  const y0 = sol ? 252 : 262, y1 = sol ? 395 : 392, ym = (y0 + y1) / 2;
+  const otras = [md.lente && `Lente ${md.lente}`, md.puente && `Puente ${md.puente}`, md.patilla && `Patilla ${md.patilla}`].filter(Boolean).join(' · ');
+  return `<svg viewBox="0 0 640 600" role="img" aria-label="Medidas: largo ${v(md.largo) || 'sin dato'}, alto ${v(md.alto) || 'sin dato'}" font-family="Archivo, Arial, sans-serif">
+    <rect width="640" height="600" fill="none"/>
+    <text x="320" y="78" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#5E6267">MEDIDAS DEL ARMAZÓN</text>
+    ${marco}
+    <g stroke="${flecha}" stroke-width="3" fill="${flecha}">
+      <path d="M60 196H500" /><path d="M60 196l14-8v16zM500 196l-14-8v16z" stroke="none"/>
+      <path d="M60 182V222M500 182V222" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M532 ${y0}V${y1}" /><path d="M532 ${y0}l-8 14h16zM532 ${y1}l-8-14h16z" stroke="none"/>
+      <path d="M496 ${y0}H548M496 ${y1}H548" stroke-width="1.5" stroke-dasharray="4 4"/>
+    </g>
+    <text x="280" y="150" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2.5" fill="${flecha}">LARGO</text>
+    ${md.largo ? `<text x="280" y="178" text-anchor="middle" font-size="26" font-weight="800" fill="${tinta}">${md.largo} mm</text>` : ''}
+    <text x="548" y="${ym - 6}" font-size="15" font-weight="700" letter-spacing="2.5" fill="${flecha}">ALTO</text>
+    ${md.alto ? `<text x="548" y="${ym + 22}" font-size="24" font-weight="800" fill="${tinta}">${md.alto} mm</text>` : ''}
+    ${otras ? `<text x="320" y="470" text-anchor="middle" font-size="17" fill="#3B3E43">${otras} mm</text>` : ''}
+    <text x="320" y="${otras ? 500 : 470}" text-anchor="middle" font-size="14" fill="#6D7176">Medidas aproximadas · pueden variar ±2 mm</text>
+  </svg>`;
+}
 const swatch = p => p.color ? `<span class="sw" style="background:${colorDe(p.color, '#999999')}"></span>` : '';
 
 /* Textos de la promo rápida */
@@ -1362,7 +1406,7 @@ function renderGrid() {
     const tags = [out ? '<span class="tag">Agotado</span>' : off > 0 ? `<span class="tag sale num">−${off}%</span>` : '', dos ? '<span class="tag sale">2x1</span>' : p.nuevo && !out ? '<span class="tag">Nuevo</span>' : ''].filter(Boolean).join('');
     return `<article class="card ${out ? 'agotado' : ''}">
       <div class="media"><button type="button" class="open" data-open="${p.id}" aria-label="Ver ${esc(p.nombre)}">${artHTML(p)}</button>${tags}
-        ${out ? '' : `<button type="button" class="quick" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar de' : 'Sumar a'} la consulta: ${esc(p.nombre)}">${on ? ico.check : ico.plus}</button>`}</div>
+        ${out ? '' : `<button type="button" class="quick" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar del' : 'Sumar al'} pedido: ${esc(p.nombre)}">${on ? ico.check : ico.plus}</button>`}</div>
       <div class="info">
         <h3><button type="button" data-open="${p.id}">${esc(p.nombre)}</button></h3>
         <span class="var">${swatch(p)}<span>${esc([p.color, p.categoria === 'Accesorio' ? p.material : p.forma].filter(Boolean).join(' · '))}</span></span>
@@ -1377,10 +1421,10 @@ function renderBag() {
   const items = state.cart.map(byId), n = items.length, t = totales(items), total = t.total;
   $('#bagCount').textContent = n; $('#bagCount').dataset.n = n;
   $('#float').dataset.n = n;
-  $('#floatN').textContent = plural(n, 'producto en tu consulta', 'productos en tu consulta');
+  $('#floatN').textContent = plural(n, 'producto en tu pedido', 'productos en tu pedido');
   $('#floatTot').textContent = 'Total estimado ' + money(total) + (t.falta > 0 && n ? ` · faltan ${money(t.falta)} para envío gratis` : '');
   $('#bagList').innerHTML = n ? items.map((p, i) => `<li><span class="th">${artHTML(p)}</span><span><b>${esc(p.nombre)}</b><small>${esc(p.color || p.categoria)} · <span class="mono">${p.id}</span></small><span class="pr num">${t.gratis2x1.has(i) ? `<s style="color:var(--muted);font-weight:400">${money(precioDe(p))}</s> <span style="color:var(--sale)">Gratis por 2x1</span>` : money(precioDe(p))}</span></span><button type="button" class="rm" data-rm="${p.id}">Quitar</button></li>`).join('')
-    : '<li class="bag-empty" style="display:block;border:0">Tu consulta está vacía. Tocá <b>+</b> en los modelos que te gusten.</li>';
+    : '<li class="bag-empty" style="display:block;border:0">Tu pedido está vacío. Tocá <b>+</b> en los modelos que te gusten.</li>';
   const tr = state.data.config.descuentoTransferencia;
   renderShip(items, t);
   $('#bagFoot').innerHTML = n ? `${t.dto || t.sel ? `<div class="line num"><span>Productos</span><span>${money(t.sub)}</span></div>` : ''}
@@ -1388,7 +1432,7 @@ function renderBag() {
     ${t.sel ? `<div class="line num"><span>Envío</span>${t.envio ? `<span>${money(t.envio)}</span>` : '<span class="free">Gratis</span>'}</div>` : ''}
     <div class="tot"><span>Total estimado</span><b class="num">${money(total)}</b></div>
     ${tr ? `<p>${money(r100(t.neto * (1 - tr)) + (t.envio || 0))} pagando por transferencia.</p>` : ''}
-    <a class="btn btn-dark" id="bagWa" href="${waLink(items)}" rel="noopener">${ico.wa}Enviar consulta por ${canal()}</a>
+    <a class="btn btn-dark" id="bagWa" href="${waLink(items)}" rel="noopener">${ico.wa}Enviar pedido por ${canal()}</a>
     <p>${esIG() ? 'Te mostramos tu pedido para mandarlo por mensaje directo.' : 'Se abre WhatsApp con tu pedido escrito.'} Te confirmamos stock y forma de entrega.</p>`
     : `<button type="button" class="btn btn-line" data-close="bag">Seguir mirando</button>`;
   renderBagAddons();
@@ -1400,30 +1444,30 @@ function openDetail(id) {
   const c = state.data.config, t = c.descuentoTransferencia;
   const md = p.medidas, talle = md && md.lente ? (md.lente < 50 ? 'S (chico)' : md.lente <= 54 ? 'M (mediano)' : 'L (grande)') : '';
   const rows = [['Forma', p.categoria !== 'Accesorio' && p.forma], ['Material', p.material], ['Lente', p.lente],
-    ['Medidas', md ? [md.lente && `lente ${md.lente}`, md.puente && `puente ${md.puente}`, md.patilla && `patilla ${md.patilla}`].filter(Boolean).join(' · ') + ' mm' : ''],
+    ['Medidas', md ? [md.largo && `largo ${md.largo}`, md.alto && `alto ${md.alto}`, md.lente && `lente ${md.lente}`, md.puente && `puente ${md.puente}`, md.patilla && `patilla ${md.patilla}`].filter(Boolean).join(' · ') + ' mm' : ''],
     ['Talle', p.categoria !== 'Accesorio' && talle], ['Para', p.genero],
     ['Incluye', p.categoria !== 'Accesorio' ? (p.estuche ? 'Estuche y paño' : 'Paño') : ''], ['Código', p.id]].filter(r => r[1]);
-  const imgs = p.imagenes || [];
+  const imgs = fotosDe(p);
   state.img = 0;
   $('#dlg').innerHTML = `<button type="button" class="icon-btn x" data-close="dlg" aria-label="Cerrar">${ico.x}</button>
-    <div class="pd"><div class="gal" id="gal">${artHTML(p)}${imgs.length > 1 ? `<div class="dots">${imgs.map((_, i) => `<button type="button" data-img="${i}" aria-label="Foto ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}</div>
+    <div class="pd"><div class="gal" id="gal">${artHTML(p)}${imgs.length > 1 ? `<div class="dots">${imgs.map((_, i) => `<button type="button" data-img="${i}" aria-label="${imgs[i] === '#medidas' ? 'Medidas' : 'Foto ' + (i + 1)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}</div>
     <div class="body">
       <span class="crumb"><span>${esc(CAT_LARGO[p.categoria] || p.categoria)}</span>${p.nuevo ? '<span>· Nuevo</span>' : ''}${p.stock === 'ultimas' ? '<span style="color:var(--sale)">· Últimas unidades</span>' : ''}${out ? '<span>· Agotado</span>' : ''}</span>
       <h2 id="dlgTitle">${esc(p.nombre)}</h2>
       ${p.frase ? `<p class="frase">${esc(p.frase)}</p>` : ''}
       <div class="pprice num"><b>${money(precioDe(p))}</b>${off > 0 ? `<s>${money(p.precioLista)}</s><span class="off">−${off}%</span>` : ''}</div>
-      <div class="pay">${p.promo ? `<span class="promo">Incluye la promo ${esc(p.promo)}</span>` : ''}${t ? `<span class="num">${money(r100(precioDe(p) * (1 - t)))} pagando por transferencia</span>` : ''}${c.cuotas ? `<span>${esc(c.cuotas)}</span>` : ''}</div>
+      <div class="pay">${p.promo ? `<span class="promo">Incluye la promo ${esc(p.promo)}</span>` : ''}${t ? `<span class="num">${money(r100(precioDe(p) * (1 - t)))} pagando por transferencia</span>` : ''}<span>Pago: solo transferencia</span></div>
       ${p.color ? `<div class="colorline">${swatch(p)}<span>${esc(p.color)}</span></div>` : ''}
       ${descHTML(p.descripcion)}
       ${p.categoria === 'Receta' ? '<p class="hint">El precio es del armazón. Los cristales con tu graduación se cotizan aparte: envianos una foto de tu receta.</p>' : ''}
-      ${p.categoria === 'Lectura' ? '<p class="hint">Contanos en la consulta qué aumento necesitás.</p>' : ''}
+      ${p.categoria === 'Lectura' ? '<p class="hint">Contanos en el pedido qué aumento necesitás.</p>' : ''}
       <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
       ${detailAddons(p)}
       <p class="ship">${shipLine(p)}</p>
       <div class="act">${out
         ? `<a class="btn btn-dark" href="${waGeneral()}" rel="noopener">${ico.wa}Avisame cuando vuelva</a>`
-        : `<a class="btn btn-dark" href="${waLink([p])}" data-wa="${p.id}" rel="noopener">${ico.wa}Consultar por ${canal()}</a>
-           <button type="button" class="btn btn-line" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar de la consulta' : 'Sumar a la consulta'}">${on ? ico.check : ico.plus}<span class="lg">${on ? 'En tu consulta' : 'Sumar a la consulta'}</span></button>`}</div>
+        : `<a class="btn btn-dark" href="${waLink([p])}" data-wa="${p.id}" rel="noopener">${ico.wa}Hacer pedido por ${canal()}</a>
+           <button type="button" class="btn btn-line" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar del pedido' : 'Sumar al pedido'}">${on ? ico.check : ico.plus}<span class="lg">${on ? 'En tu pedido' : 'Sumar al pedido'}</span></button>`}</div>
     </div></div>`;
   $('#dlg').dataset.id = id;
   if (!$('#dlg').open) { $('#dlg').showModal(); $('#dlg').scrollTop = 0; }
@@ -1545,8 +1589,8 @@ function openPeek(id) {
       <div class="pprice num"><b>${money(precioDe(p))}</b>${off > 0 ? `<s>${money(p.precioLista)}</s><span class="off">−${off}%</span>` : ''}</div>
       <div class="meta">${p.color ? `<span>${swatch(p)} ${esc(p.color)}${p.lente ? ' · ' + esc(p.lente) : ''}</span>` : ''}${off > 0 ? `<span class="num">Ahorrás ${money(p.precioLista - precioDe(p))}${p.promo ? ' con la promo ' + esc(p.promo) : ''}</span>` : ''}${c.descuentoTransferencia ? `<span class="num">${money(r100(precioDe(p) * (1 - c.descuentoTransferencia)))} por transferencia</span>` : ''}</div>
       <div class="row2"><button type="button" class="btn btn-dark" data-full="${p.id}">Ver producto ${arrow.replace('<svg', '<svg style="width:16px;height:16px"')}</button>
-        <button type="button" class="btn btn-line" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar de la consulta' : 'Sumar a la consulta'}">${on ? ico.check : ico.plus}</button></div>
-      <a class="link-u wa" href="${waLink([p])}" data-wa="${p.id}" rel="noopener">Consultar por ${canal()}</a>
+        <button type="button" class="btn btn-line" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar del pedido' : 'Sumar al pedido'}">${on ? ico.check : ico.plus}</button></div>
+      <a class="link-u wa" href="${waLink([p])}" data-wa="${p.id}" rel="noopener">Hacer pedido por ${canal()}</a>
     </div></div>`;
   $('#peek').dataset.id = id;
   if (!$('#peek').open) $('#peek').showModal();
@@ -1610,11 +1654,11 @@ function openAdded(id) {
   if (!acc.length) return false;
   $('#added').innerHTML = `<button type="button" class="icon-btn x" data-close="added" aria-label="Cerrar">${ico.x}</button>
     <div class="ad">
-      <div class="ok"><span class="th">${artHTML(p)}</span><div><span>${ico.check}Sumado a tu consulta</span><b id="addedTitle">${esc(p.nombre)}</b><small class="num">${money(precioDe(p))}</small></div></div>
+      <div class="ok"><span class="th">${artHTML(p)}</span><div><span>${ico.check}Sumado a tu pedido</span><b id="addedTitle">${esc(p.nombre)}</b><small class="num">${money(precioDe(p))}</small></div></div>
       <h3>¿Le sumás algo?</h3>
       ${p.estuche ? '<p class="hint2">Este modelo ya trae su estuche.</p>' : ''}
       <div class="addon-list">${acc.map(addonRow).join('')}</div>
-      <div class="btns"><button type="button" class="btn btn-dark" data-openbag><span>Ver mi consulta (<span class="num" id="addedN">${state.cart.length}</span>)</span></button><button type="button" class="btn btn-line" data-close="added">Seguir mirando</button></div>
+      <div class="btns"><button type="button" class="btn btn-dark" data-openbag><span>Ver mi pedido (<span class="num" id="addedN">${state.cart.length}</span>)</span></button><button type="button" class="btn btn-line" data-close="added">Seguir mirando</button></div>
     </div>`;
   $('#added').dataset.id = id;
   if (!$('#added').open) $('#added').showModal();
@@ -1626,7 +1670,7 @@ function renderBagAddons() {
   const anteojo = state.cart.map(byId).find(esAnteojo);
   const faltan = anteojo ? accesorios(anteojo.id).filter(a => !state.cart.includes(a.id)) : [];
   box.hidden = !faltan.length;
-  box.innerHTML = faltan.length ? `<h3>Completá tu consulta</h3><div class="addon-list">${faltan.map(addonRow).join('')}</div>` : '';
+  box.innerHTML = faltan.length ? `<h3>Completá tu pedido</h3><div class="addon-list">${faltan.map(addonRow).join('')}</div>` : '';
 }
 function detailAddons(p) {
   if (!esAnteojo(p) || p.stock === 'agotado') return '';
@@ -1876,6 +1920,8 @@ function aplicarTema(t) {
 function load(data) {
   aplicarTema((data.config || {}).tema);
   if (data.config && data.config.whatsapp == null) data.config.whatsapp = '';
+  // por ahora el único medio de pago es transferencia: sin cuotas ni "precio por transferencia" aparte
+  if (data.config) { data.config.cuotas = ''; data.config.descuentoTransferencia = 0; }
   state.data = data;
   renderChrome(); renderAnnounce(); renderHero(); renderDeals(); renderCats(); render();
   setTimeout(() => openSorteo(false), 700);
@@ -1897,7 +1943,7 @@ start();
 </script>
 
 <script>
-/* App instalable: registra el service worker (no hace nada si el navegador no lo soporta) */
+/* App instalable: registra el service worker */
 if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }

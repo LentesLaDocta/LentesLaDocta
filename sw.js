@@ -1,8 +1,8 @@
 /* Lentes La Docta · service worker
    - Páginas: primero internet (siempre la última versión); sin conexión, la guardada.
-   - Fotos, íconos y estilos: se guardan para que abra rápido.
+   - Fotos e íconos: se guardan para que abra rápido.
    - Los datos (Google Apps Script) nunca se guardan acá: siempre van en vivo. */
-const VERSION = '2026-11-15-1';
+const VERSION = '2026-12-05-1';
 const CACHE = 'lld-' + VERSION;
 const BASE = [
   './', './index.html', './config.js', './manifest.webmanifest',
@@ -17,17 +17,14 @@ const BASE = [
   './corazon.webp',
   './negros.webp',
 ];
-
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k.startsWith('lld-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;

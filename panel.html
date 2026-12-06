@@ -297,7 +297,9 @@ textarea { resize: vertical; line-height: 1.45; }
 .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .lbl-row label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .mini-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.three, .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.two input { width: 100%; min-height: 48px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 11px 10px; font-size: 16px; text-align: center; }
 .three input { width: 100%; min-height: 48px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 11px 10px; font-size: 16px; text-align: center; }
 
 /* Promos rápidas */
@@ -424,6 +426,7 @@ body.out .bar .brandmark { visibility: hidden; }
   .v-cargar > *, .v-promos > *, .v-ajustes > * { width: 100%; max-width: 760px; }
   .v-stock > * { width: 100%; max-width: 980px; }
   .v-ajustes .temas { max-width: 560px; }
+  .v-ajustes .wa-form { max-width: 560px; }
   body.out .bar .col, body.out main.col, body.out .demo .col { margin-left: auto; }
   .fotos { max-width: 420px; }
   .v-inicio > .head, .v-inicio > .d-full { grid-column: 1 / -1; }
@@ -913,7 +916,7 @@ const FORMAS = ['Aviador', 'Cuadrado', 'Redondo', 'Cat-eye', 'Rectangular', 'Env
 const MATERIALES = ['Acetato', 'Metal', 'TR90', 'Policarbonato'];
 const LENTES = ['UV400', 'Polarizado UV400', 'UV400 degradé', 'Polarizado espejado', 'Lente demo (para graduar)', 'Filtro luz azul'];
 const camIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const nuevoNP = () => ({ frase: '', mLente: '', mPuente: '', mPatilla: '', nombre: '', categoria: 'Sol', forma: 'Aviador', color: '', material: 'Acetato', lente: 'UV400', genero: 'Unisex', estuche: false, estucheId: '', cajaId: '',
+const nuevoNP = () => ({ frase: '', mLente: '', mPuente: '', mPatilla: '', mLargo: '', mAlto: '', nombre: '', categoria: 'Sol', forma: 'Aviador', color: '', material: 'Acetato', lente: 'UV400', genero: 'Unisex', estuche: false, estucheId: '', cajaId: '',
   costo: '', lista: '', desc: '20', stock: '', minimo: '2', descripcion: '', publicar: true, destacado: false, nuevo: true, fotos: [] });
 
 function thumb(p) {
@@ -987,7 +990,8 @@ function vNuevo() {
     <div class="preview" id="npPrev">${npPreview()}</div>
     <div class="field"><div class="lbl-row"><label for="npFrase">Frase de presentación</label><button type="button" class="mini-btn" data-sugerir="np">Sugerir</button></div><input id="npFrase" type="text" maxlength="140" placeholder="Una línea que enganche. Ej: Un clásico que nunca falla." value="${esc(n.frase)}"><span class="sub">Aparece debajo del nombre en la web.</span></div>
     <div class="field"><div class="lbl-row"><label for="npDescr">Descripción y características</label><button type="button" class="mini-btn" data-armar="np">Armar con los datos</button></div><textarea id="npDescr" rows="5" placeholder="${DESC_PH}">${esc(n.descripcion)}</textarea><span class="sub">Los renglones que empiezan con • se ven como lista.</span></div>
-    ${n.categoria !== 'Accesorio' ? `<div class="field"><span class="lbl">Medidas (mm) · vienen grabadas en la patilla</span><div class="three"><input id="npML" type="number" inputmode="numeric" placeholder="Lente 52" aria-label="Ancho del lente en mm" value="${esc(n.mLente)}"><input id="npMP" type="number" inputmode="numeric" placeholder="Puente 18" aria-label="Puente en mm" value="${esc(n.mPuente)}"><input id="npMT" type="number" inputmode="numeric" placeholder="Patilla 140" aria-label="Patilla en mm" value="${esc(n.mPatilla)}"></div></div>` : ''}
+    ${n.categoria !== 'Accesorio' ? `<div class="field"><span class="lbl">Medidas (mm) · vienen grabadas en la patilla</span><div class="three"><input id="npML" type="number" inputmode="numeric" placeholder="Lente 52" aria-label="Ancho del lente en mm" value="${esc(n.mLente)}"><input id="npMP" type="number" inputmode="numeric" placeholder="Puente 18" aria-label="Puente en mm" value="${esc(n.mPuente)}"><input id="npMT" type="number" inputmode="numeric" placeholder="Patilla 140" aria-label="Patilla en mm" value="${esc(n.mPatilla)}"></div></div>
+    <div class="field"><span class="lbl">Largo y alto (mm) · salen en la foto de medidas, al final de la galería</span><div class="two"><input id="npLargo" type="number" inputmode="numeric" placeholder="Largo 140" aria-label="Largo total del armazón en mm" value="${esc(n.mLargo)}"><input id="npAlto" type="number" inputmode="numeric" placeholder="Alto 48" aria-label="Alto del lente en mm" value="${esc(n.mAlto)}"></div></div>` : ''}
     <div class="group">
       <label class="switch" for="npPub">Mostrar en la web<input type="checkbox" id="npPub" ${n.publicar ? 'checked' : ''}></label>
       <label class="switch" for="npDest">Destacado (primero y en el carrusel)<input type="checkbox" id="npDest" ${n.destacado ? 'checked' : ''}></label>
@@ -1008,7 +1012,7 @@ function syncNP() {
   const n = S.np; if (!n || !$('#fNuevo')) return;
   const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
   const c = id => { const el = document.getElementById(id); return el ? el.checked : undefined; };
-  n.frase = v('npFrase') || ''; if (v('npML') !== undefined) { n.mLente = v('npML'); n.mPuente = v('npMP'); n.mPatilla = v('npMT'); }
+  n.frase = v('npFrase') || ''; if (v('npML') !== undefined) { n.mLente = v('npML'); n.mPuente = v('npMP'); n.mPatilla = v('npMT'); n.mLargo = v('npLargo'); n.mAlto = v('npAlto'); }
   n.nombre = v('npNombre'); n.color = v('npColor'); n.lente = v('npLente'); n.costo = v('npCosto'); n.lista = v('npLista'); n.desc = v('npDesc'); n.stock = v('npStock'); n.descripcion = v('npDescr');
   if (v('npEstId') !== undefined) n.estucheId = v('npEstId');
   if (v('npCaja') !== undefined) n.cajaId = v('npCaja');
@@ -1029,7 +1033,8 @@ function editor(p) {
     <div class="field"><span class="lbl">Sumar o restar stock</span><div class="stepper"><button type="button" data-estep="-1" aria-label="Restar">−</button><input id="eStock" type="number" inputmode="numeric" value="0" aria-label="Unidades a sumar"><button type="button" data-estep="1" aria-label="Sumar">+</button></div><span class="sub">Stock actual ${p.stock}. Usá negativo para corregir.</span></div>
     <div class="field"><div class="lbl-row"><label for="eFrase">Frase de presentación</label><button type="button" class="mini-btn" data-sugerir="e">Sugerir</button></div><input id="eFrase" type="text" maxlength="140" placeholder="Una línea que enganche" value="${esc(p.frase || '')}"></div>
     <div class="field"><div class="lbl-row"><label for="eDescr">Descripción y características</label><button type="button" class="mini-btn" data-armar="e">Armar con los datos</button></div><textarea id="eDescr" rows="5" placeholder="${DESC_PH}">${esc(p.descripcion || '')}</textarea></div>
-    ${p.categoria !== 'Accesorio' ? `<div class="field"><span class="lbl">Medidas (mm)</span><div class="three"><input id="eML" type="number" inputmode="numeric" placeholder="Lente" aria-label="Lente en mm" value="${(p.medidas || {}).lente || ''}"><input id="eMP" type="number" inputmode="numeric" placeholder="Puente" aria-label="Puente en mm" value="${(p.medidas || {}).puente || ''}"><input id="eMT" type="number" inputmode="numeric" placeholder="Patilla" aria-label="Patilla en mm" value="${(p.medidas || {}).patilla || ''}"></div></div>` : ''}
+    ${p.categoria !== 'Accesorio' ? `<div class="field"><span class="lbl">Medidas (mm)</span><div class="three"><input id="eML" type="number" inputmode="numeric" placeholder="Lente" aria-label="Lente en mm" value="${(p.medidas || {}).lente || ''}"><input id="eMP" type="number" inputmode="numeric" placeholder="Puente" aria-label="Puente en mm" value="${(p.medidas || {}).puente || ''}"><input id="eMT" type="number" inputmode="numeric" placeholder="Patilla" aria-label="Patilla en mm" value="${(p.medidas || {}).patilla || ''}"></div></div>
+    <div class="field"><span class="lbl">Largo y alto (mm) · foto de medidas</span><div class="two"><input id="eLargo" type="number" inputmode="numeric" placeholder="Largo" aria-label="Largo en mm" value="${(p.medidas || {}).largo || ''}"><input id="eAlto" type="number" inputmode="numeric" placeholder="Alto" aria-label="Alto en mm" value="${(p.medidas || {}).alto || ''}"></div></div>` : ''}
     <label class="switch" for="ePub">Mostrar en la web<input type="checkbox" id="ePub" ${p.publicar ? 'checked' : ''}></label>
     <label class="switch" for="eDest">Destacado<input type="checkbox" id="eDest" ${p.destacado ? 'checked' : ''}></label>
     <p class="msg" id="eMsg"></p>
@@ -1061,7 +1066,16 @@ function vAjustes() {
   const tema = ((S.data.ajustes || {}).tema) || 'Automática';
   const prev = (k, bg, sf, ink, tile, line) => `<span class="tp" style="background:${bg};border-color:${line}"><span class="tp-bar" style="background:${sf};border-color:${line}"><i style="background:${ink}"></i></span><span class="tp-grid"><i style="background:${tile}"></i><i style="background:${tile}"></i></span><span class="tp-l" style="background:${ink}"></span></span>`;
   const op = (k, desc, pv) => `<button type="button" class="tema" data-tema="${k}" aria-pressed="${tema === k}">${pv}<b>${k}</b><small>${desc}</small></button>`;
+  const wa = ((S.data.ajustes || {}).whatsapp) || '';
   return `
+  <section class="box">
+    <h3>Pedidos por WhatsApp</h3>
+    <form id="waForm" class="wa-form">
+      <label class="field"><span class="lbl">Número que recibe los pedidos</span><input id="ajWa" type="tel" inputmode="tel" autocomplete="off" placeholder="351 123 4567" value="${esc(wa)}"></label>
+      <button type="submit" class="btn">Guardar</button>
+    </form>
+    <p class="sub" style="margin:10px 0 0">${wa ? 'Los botones de la web dicen <b>Hacer pedido por WhatsApp</b>.' : 'Vacío = los pedidos llegan por mensaje de Instagram.'} Escribilo como quieras: lo pasamos solo al formato de WhatsApp.</p>
+  </section>
   <section class="box">
     <h3>Apariencia de la web</h3>
     <div class="temas">
@@ -1291,6 +1305,17 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('submit', async e => {
+  if (e.target.id === 'waForm') {
+    e.preventDefault();
+    const btn = e.target.querySelector('button'); btn.disabled = true;
+    try {
+      const r = await call('panelAjustes', { whatsapp: $('#ajWa').value });
+      S.data.ajustes = { ...(S.data.ajustes || {}), ...r };
+      toast(r.whatsapp ? `Listo: los pedidos llegan al WhatsApp +${r.whatsapp}.` : 'Sin número: los pedidos llegan por Instagram.');
+      render();
+    } catch (x) { toast(x.message); btn.disabled = false; }
+    return;
+  }
   if (e.target.id === 'fPromo') { e.preventDefault(); syncPromo(); guardarPromo(false); return; }
   if (e.target.id === 'fSorteo') {
     e.preventDefault(); syncSorteo();
@@ -1327,7 +1352,7 @@ document.addEventListener('submit', async e => {
   if (fotos) $('#eBtn').textContent = 'Subiendo fotos…';
   try {
     await call('panelProducto', f.dataset.edit, { nombre: $('#eNom').value, descripcion: $('#eDescr').value, frase: $('#eFrase').value,
-      ...($('#eML') ? { mLente: $('#eML').value, mPuente: $('#eMP').value, mPatilla: $('#eMT').value } : {}), precioLista: Number($('#eLista').value), descuento: (Number($('#eDesc').value) || 0) / 100,
+      ...($('#eML') ? { mLente: $('#eML').value, mPuente: $('#eMP').value, mPatilla: $('#eMT').value, mLargo: $('#eLargo').value, mAlto: $('#eAlto').value } : {}), precioLista: Number($('#eLista').value), descuento: (Number($('#eDesc').value) || 0) / 100,
       publicar: $('#ePub').checked, destacado: $('#eDest').checked, sumarStock: parseInt($('#eStock').value, 10) || 0, fotos });
     toast('Cambios guardados. La web se actualiza en unos minutos.');
     S.ef = null;
@@ -1399,7 +1424,7 @@ const DEMO_API = (() => {
   return {
     panelEntrar: () => true,
     panelDatos: () => JSON.parse(JSON.stringify(data)),
-    panelAjustes: a => { data.ajustes = { tema: a.tema }; return data.ajustes; },
+    panelAjustes: a => { data.ajustes = { ...(data.ajustes || {}), ...(a.tema != null ? { tema: a.tema } : {}), ...(a.whatsapp != null ? { whatsapp: String(a.whatsapp).replace(/\D/g, '') } : {}) }; return data.ajustes; },
     panelSorteo: z => {
       const p = data.productos.find(x => x.id === z.producto);
       data.sorteo = { activo: !!z.activo && !!p, id: z.producto, titulo: z.titulo, texto: z.texto, fecha: z.fecha, link: z.link, producto: p ? { id: p.id, nombre: p.nombre } : null };
@@ -1432,7 +1457,7 @@ const DEMO_API = (() => {
       data.productos.push({ id, nombre: d.nombre, categoria: d.categoria, precioLista: d.lista, descuento: d.desc, precioFinal, precioVigente: Math.round(precioFinal * .9 / 100) * 100, costo: d.costo, stock: d.stock, estado: d.stock <= 0 ? 'SIN STOCK' : d.stock <= d.minimo ? 'REPONER' : 'OK', publicar: d.publicar, destacado: d.destacado, imagen: fotos[0] || '', descripcion: d.descripcion });
       return { id };
     },
-    panelProducto: (id, c) => { const p = data.productos.find(x => x.id === id); if (c.nombre) p.nombre = c.nombre; p.descripcion = c.descripcion; if (c.frase != null) p.frase = c.frase; if (c.mLente != null) p.medidas = { lente: +c.mLente || 0, puente: +c.mPuente || 0, patilla: +c.mPatilla || 0 }; if (c.fotos && c.fotos.length) p.imagen = c.fotos[0]; p.precioLista = c.precioLista; p.descuento = c.descuento; p.precioFinal = Math.round(c.precioLista * (1 - c.descuento) / 100) * 100; p.precioVigente = Math.round(p.precioFinal * .9 / 100) * 100; p.publicar = c.publicar; p.destacado = c.destacado; p.stock += c.sumarStock; p.estado = p.stock <= 0 ? 'SIN STOCK' : p.stock <= 2 ? 'REPONER' : 'OK'; return true; },
+    panelProducto: (id, c) => { const p = data.productos.find(x => x.id === id); if (c.nombre) p.nombre = c.nombre; p.descripcion = c.descripcion; if (c.frase != null) p.frase = c.frase; if (c.mLente != null) p.medidas = { lente: +c.mLente || 0, puente: +c.mPuente || 0, patilla: +c.mPatilla || 0, largo: +c.mLargo || 0, alto: +c.mAlto || 0 }; if (c.fotos && c.fotos.length) p.imagen = c.fotos[0]; p.precioLista = c.precioLista; p.descuento = c.descuento; p.precioFinal = Math.round(c.precioLista * (1 - c.descuento) / 100) * 100; p.precioVigente = Math.round(p.precioFinal * .9 / 100) * 100; p.publicar = c.publicar; p.destacado = c.destacado; p.stock += c.sumarStock; p.estado = p.stock <= 0 ? 'SIN STOCK' : p.stock <= 2 ? 'REPONER' : 'OK'; return true; },
   };
 })();
 
@@ -1447,7 +1472,7 @@ if (REAL) {
 </script>
 
 <script>
-/* App instalable: registra el service worker (no hace nada si el navegador no lo soporta) */
+/* App instalable: registra el service worker */
 if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
